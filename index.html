@@ -21,10 +21,10 @@
       </div>
     </header>
     <main class="content">
-      <section class="card">
-        <h3 class="titel_content">
+      <article class="card">
+        <h2 class="titel_content">
           Фритрек и нулевой спринт: Подготовка к работе
-        </h3>
+        </h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
@@ -87,13 +87,13 @@
             </button>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h3 class="titel_content">1 спринт: Я — чистый лист</h3>
+      </article>
+      <article class="card">
+        <h2 class="titel_content">1 спринт: Я — чистый лист</h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
-            class="image_roadhouse contrast"
+            class="image_roadhouse contrast filter-grayscale"
             src="./images/ok.jpg"
             alt="человек держащий цветы не принадлежащие этому миру"
           />
@@ -157,13 +157,13 @@
             </button>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h3 class="titel_content">1 спринт: А если не получится?</h3>
+      </article>
+      <article class="card">
+        <h2 class="titel_content">1 спринт: А если не получится?</h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
-            class="image_roadhouse"
+            class="image_roadhouse filter-saturate"
             src="./images/So_long_in_the_dark.jpg"
             alt="нарисованный человеческий череп"
           />
@@ -222,13 +222,13 @@
             </button>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h3 class="titel_content">2 спринт: Погоня за идеалом</h3>
+      </article>
+      <article class="card">
+        <h2 class="titel_content">2 спринт: Погоня за идеалом</h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
-            class="image_roadhouse"
+            class="image_roadhouse filter-hue-rotate"
             src="./images/skull_with_flowers.jpg"
             alt="человеческий череп с цветами"
           />
@@ -289,13 +289,13 @@
             </button>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h3 class="titel_content">2 спринт: О тех, кто рядом</h3>
+      </article>
+      <article class="card">
+        <h2 class="titel_content">2 спринт: О тех, кто рядом</h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
-            class="image_roadhouse"
+            class="image_roadhouse filter-invert"
             src="./images/lemons_and_the_cup.jpg"
             alt="чашка с лежащими рядом лимонами"
           />
@@ -360,13 +360,13 @@
             </button>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h3 class="titel_content">3 спринт: Обходные стратегии</h3>
+      </article>
+      <article class="card">
+        <h2 class="titel_content">3 спринт: Обходные стратегии</h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
-            class="image_roadhouse"
+            class="image_roadhouse filter-sepia"
             src="./images/beautiful_landscape.jpg"
             alt="лесная тропа"
           />
@@ -425,13 +425,13 @@
             </button>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h3 class="titel_content">3 спринт: Когда опускаются руки</h3>
+      </article>
+      <article class="card">
+        <h2 class="titel_content">3 спринт: Когда опускаются руки</h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
-            class="image_roadhouse"
+            class="image_roadhouse filter-blur"
             src="./images/scetch.jpg"
             alt="скетч человеческой головы"
           />
@@ -491,13 +491,13 @@
             </button>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h3 class="titel_content">«Сейчас я здесь»</h3>
+      </article>
+      <article class="card">
+        <h2 class="titel_content">«Сейчас я здесь»</h2>
         <div class="image_content">
           <p class="overlay_text">&lt;/HTML&gt;</p>
           <img
-            class="image_roadhouse"
+            class="image_roadhouse filter-multiple"
             src="./images/knigth.jpg"
             alt="крутой рыцарь"
           />
@@ -558,49 +558,46 @@
             </button>
           </div>
         </div>
-      </section>
-    </main>
-    <footer>
+      </article>
       <button
-        type="button"
-        class="footer_btn button"
-        onclick="window['save-dialog'].showModal()"
-        aria-controls="save-dialog"
-      >
+      type="button"
+      class="save-button button"
+      onclick="window['save-dialog'].showModal()"
+      aria-controls="save-dialog">
+      <svg
+        class="floppy-icon save-button__icon"
+        viewBox="0 0 39 39"
+        width="28"
+        height="28"
+        aria-hidden="true">
+        <use href="./svg/discette.svg#floppy"></use>
+      </svg>
+      <span class="button__text">Сохранить на память</span>
+    </button>
+  </main>
+    </main>
+    <dialog class="dialog" id="save-dialog">
+      <div class="dialog__content">
         <svg
-          class="floppy-icon footer"
+          class="floppy-icon"
           viewBox="0 0 39 39"
-          width="28"
-          height="28"
+          width="39"
+          height="39"
           aria-hidden="true"
         >
           <use href="./svg/discette.svg#floppy"></use>
         </svg>
-        <span class="button__text">Сохранить на память</span>
-      </button>
-      <dialog class="dialog" id="save-dialog">
-        <div class="dialog__content">
-          <svg
-            class="floppy-icon"
-            viewBox="0 0 39 39"
-            width="39"
-            height="39"
-            aria-hidden="true"
-          >
-            <use href="./svg/discette.svg#floppy"></use>
-          </svg>
-          <p class="dialog__text">Вставьте дискету, чтобы продолжить</p>
-        </div>
+        <p class="dialog__text">Вставьте дискету, чтобы продолжить</p>
+      </div>
 
-        <button
-          type="button"
-          class="dialog__button button"
-          onclick="window['save-dialog'].close()"
-        >
-          <span class="button__text">ОК</span>
-        </button>
-      </dialog>
-    </footer>
+      <button
+        type="button"
+        class="dialog__button button"
+        onclick="window['save-dialog'].close()"
+      >
+        <span class="button__text">ok</span>
+      </button>
+    </dialog>
     <script src="./scripts/like.js"></script>
   </body>
 </html>
