@@ -31,7 +31,7 @@
 ## Локальный запуск
 1. Склонируйте репозиторий:
    ```bash
-   git clone [https://github.com<ваш-логин>/zakrivayuschiy-teg-f.git](https://github.com/metkiyb235/zakrivayuschiy-teg-f.git)
+   git clone https://github.com/metkiyb235/zakrivayuschiy-teg-f.git
    ```
 2. Откройте папку проекта в редакторе кода (например, VS Code).
 3. Запустите файл `index.html` с помощью локального сервера (например, расширения **Live Server**), чтобы корректно подгружались внешние SVG-спрайты и шрифты.
