@@ -1,16 +1,294 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
 .page {
+  font-family: "Inter", fantasy;
+  font-variation-settings: "wght" 400;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 50px;
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  background-image: var(--bg-gradient);
+  background-size: auto clamp(41.6875rem, 35.2394rem + 27.5117vw, 60rem);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+header {
+  padding: 100px 0 50px;
+}
+
+.card,
+.header {
+  inline-size: clamp(23.4375rem, 16.2852rem + 30.5164vw, 43.75rem);
+  max-inline-size: 100%;
+}
+
+.titel_page {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  inline-size: clamp(23.4375rem, 16.2852rem + 30.5164vw, 43.75rem);
+  min-block-size: 20.4375em;
+  outline: 2px solid #000;
+  outline-offset: -2px;
+  font-family: "Press Start 2P", fantasy;
+}
+
+.titel_header {
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+}
+
+.sybtitle_header {
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+}
+/*Основной контент*/
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.card {
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  outline: 2px solid #000;
+  outline-offset: -2px;
+  inline-size: clamp(23.4375rem, 16.2852rem + 30.5164vw, 43.75rem);
+}
+
+.titel_content {
+  padding: 4px 10px;
+  font-variation-settings: "wght" 785;
+}
+
+.content_card {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin: 25px;
+}
+
+.image_roadhouse {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.card:nth-child(2) .image_roadhouse {
+  filter: grayscale(70%);
+}
+
+.card:nth-child(3) .image_roadhouse {
+  filter: saturate(400%);
+}
+
+.card:nth-child(4) .image_roadhouse {
+  filter: hue-rotate(30deg);
+}
+
+.card:nth-child(5) .image_roadhouse {
+  filter: invert(1);
+}
+
+.card:nth-child(6) .image_roadhouse {
+  filter: sepia(80%);
+}
+
+.card:nth-child(7) .image_roadhouse {
+  filter: blur(0.4rem);
+}
+
+.card:nth-child(8) .image_roadhouse {
+  filter: hue-rotate(90deg) contrast(60%);
+}
+
+.image_content {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-left: 2px solid #000;
+  border-right: 2px solid #000;
+}
+
+.overlay_text {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  z-index: 1;
+  margin: 0;
+  font-family: "Press Start 2P", fantasy;
+  font-size: 14px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  mix-blend-mode: hard-light;
+  text-shadow:
+    -1px 0 #fff,
+    0 1px #fff,
+    1px 0 #fff,
+    0 -1px #fff;
+}
+
+@supports ((text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff)) {
+  .overlay_text {
+    -webkit-text-stroke: 1px #fff;
+    text-stroke: 1px #fff;
+    text-shadow: none;
+  }
+}
+
+.card__buttons {
+  margin-left: auto;
+  display: flex;
+  gap: 7px;
+}
+
+.card__icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid transparent;
+  block-size: 38px;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--contour-color, #000);
+}
+
+.button_content {
+  border: 2px solid #000;
+
+  inline-size: 130px;
+}
+
+/*кнопка Like*/
+
+.button {
+  font-family: "Press Start 2P", fantasy;
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+  border: 2px solid #000;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0 #000;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button__text,
+.button .floppy-icon {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/*подвал*/
+
+footer {
+  margin-bottom: 100px;
+}
+
+.footer_btn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 17px 20px;
+  inline-size: clamp(19.125rem, 18.4868rem + 2.723vw, 20.9375rem);
+}
+
+.footer_btn .button__text {
+  width: auto;
+  white-space: nowrap;
+  font-size: 14px;
+  padding: 0;
+}
+/*окно dialog*/
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px 40px;
+  border: 2px solid #000;
+  background-color: #fff;
+  color: #000;
+  max-inline-size: 357px;
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.9);
+}
+
+.dialog__content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dialog__content .floppy-icon {
+  flex-shrink: 0;
+}
+
+.dialog__text {
+  font-family: "Press Start 2P", fantasy;
+  font-size: 14px;
+  line-height: 150%;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.dialog__button {
+  font-family: "Press Start 2P", fantasy;
+  inline-size: 100%;
+  padding: 10px;
+  border: 2px solid #000;
+  padding: 10px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+@media (width>=1440px) {
+  .footer_btn {
+    flex-direction: row;
+    padding: 15px 18px;
+  }
+  .floppy-icon.footer {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+  }
 }
