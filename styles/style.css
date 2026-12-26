@@ -76,6 +76,11 @@
   margin: 25px;
 }
 
+.content_card p {
+  line-height: 21px;
+  font-size: 18px;
+}
+
 .image_roadhouse {
   display: block;
   inline-size: 100%;
